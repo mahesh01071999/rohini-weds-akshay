@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rohini Weds Akshay</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      color: #333;
+      text-align: center;
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+    }
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    .page {
+      display: none;
+      padding: 40px;
+    }
+    .active {
+      display: block;
+    }
+    #countdown {
+      font-size: 2em;
+      margin: 20px 0;
+      color: maroon;
+      font-weight: bold;
+    }
+    .circle-img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 4px solid gold;
+      margin: 10px;
+      transition: transform 0.3s;
+    }
+    .circle-img:hover {
+      transform: scale(1.1);
+    }
+    button {
+      background: maroon;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      margin-top: 20px;
+      cursor: pointer;
+      border-radius: 6px;
+      font-size: 1em;
+    }
+    button:hover {
+      background: darkred;
+    }
+    .patrika img {
+      width: 80%;
+      border: 6px solid maroon;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page 1 -->
+  <div class="page active" id="page1">
+    <h1>Rohini ❤️ Akshay</h1>
+    <p>We are delighted to invite you to our wedding celebration!</p>
+    <div id="countdown"></div>
+    <button onclick="nextPage()">Next</button>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="page" id="page2">
+    <h2>Our Story</h2>
+    <div class="couple">
+      <img src="bride.jpg" class="circle-img" alt="Bride">
+      <img src="groom.jpg" class="circle-img" alt="Groom">
+    </div>
+    <p>Two souls, one journey, beginning a new chapter together.</p>
+    <button onclick="nextPage()">Next</button>
+  </div>
+
+  <!-- Page 3 -->
+  <div class="page" id="page3">
+    <h2>Wedding Events</h2>
+    <p>Haldi Ceremony: 1st April 2023</p>
+    <p>Main Wedding: 2nd April 2023, 12:30 PM</p>
+    <p>Venue: Makanī, Latur</p>
+    <button onclick="nextPage()">Next</button>
+  </div>
+
+  <!-- Page 4 -->
+  <div class="page" id="page4">
+    <h2>Wedding Patrika</h2>
+    <div class="patrika">
+      <img src="patrika.jpg" alt="Wedding Patrika">
+    </div>
+    <p>With blessings of our families, we invite you to join us in this joyous occasion.</p>
+    <button onclick="nextPage()">Back to Start</button>
+  </div>
+
+  <script>
+    // Countdown Timer
+    const weddingDate = new Date("2023-04-02T12:30:00").getTime();
+    setInterval(() => {
+      const now = new Date().getTime();
+      const diff = weddingDate - now;
+      const days = Math.floor(diff / (1000*60*60*24));
+      const hours = Math.floor((diff % (1000*60*60*24))/(1000*60*60));
+      const minutes = Math.floor((diff % (1000*60*60))/(1000*60));
+      const seconds = Math.floor((diff % (1000*60))/1000);
+      document.getElementById("countdown").innerHTML =
+        `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }, 1000);
+
+    // Page Navigation
+    let currentPage = 1;
+    function nextPage() {
+      document.getElementById(`page${currentPage}`).classList.remove("active");
+      currentPage++;
+      if(currentPage > 4) currentPage = 1;
+      document.getElementById(`page${currentPage}`).classList.add("active");
+    }
+  </script>
+
+</body>
+</html>
